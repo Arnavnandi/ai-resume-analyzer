@@ -1,0 +1,27 @@
+# Local environment variables and secrets
+.env
+.env.save
+.env.*
+!.env.example
+
+# IDEs and OS files
+.DS_Store
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Node build and dependency directories
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Java Maven build directory
+target/
+**/target/
+*.flattened-pom.xml
+dependency-reduced-pom.xml

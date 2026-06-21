@@ -1,0 +1,21 @@
+JOHN DOE
+Java Full Stack Developer | test@domain.com | (123) 456-7890
+
+PROFESSIONAL SUMMARY
+Highly motivated Software Engineer with 3+ years of experience building scalable backend APIs and responsive web interfaces. Specialized in Java, Spring Boot, MySQL, and React.js.
+
+TECHNICAL SKILLS
+- Languages: Java, JavaScript, SQL, HTML, CSS
+- Frameworks: Spring Boot, Hibernate, Spring Security, React.js
+- Databases: MySQL, PostgreSQL
+- Tools: Git, Maven, Postman
+
+EXPERIENCE
+Software Engineer | Tech Corp | 2024 - Present
+- Designed and implemented RESTful microservices using Java Spring Boot.
+- Maintained SQL queries and database schemas in MySQL.
+- Built responsive UI dashboards with React.js.
+
+PROJECTS
+E-Commerce API Service
+- Engineered Java Spring Boot server handling token-based JWT security and product catalog management.

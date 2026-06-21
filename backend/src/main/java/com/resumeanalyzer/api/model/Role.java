@@ -1,0 +1,6 @@
+package com.resumeanalyzer.api.model;
+
+public enum Role {
+    USER,
+    ADMIN
+}
