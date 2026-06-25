@@ -79,16 +79,34 @@ Add the following Environment Variable in the Vercel Dashboard (under **Project 
    `jdbc:mysql://<MYSQLHOST>:<MYSQLPORT>/<MYSQLDATABASE>?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true`
 
 ### Step 2: Deploy the Spring Boot Backend on Render
+
+You can deploy the backend using either **Native Java** hosting or **Docker** hosting on Render:
+
+#### Option A: Native Java Deployment
 1. Sign in to [Render](https://render.com/).
 2. Click **New +** -> **Web Service**.
 3. Connect your GitHub repository.
 4. Set the following settings:
    - **Name**: `resume-analyzer-api`
    - **Language**: `Java`
-   - **Build Command**: `mvn clean package -DskipTests` (executed from the `/backend` directory or specify subfolder)
-   - **Start Command**: `java -jar backend/target/resume-analyzer-api-0.0.1-SNAPSHOT.jar`
+   - **Root Directory**: `backend` (or leave empty and run from root)
+   - **Build Command**: `mvn clean package -DskipTests` (if Root Directory is `backend`) or `mvn clean package -DskipTests -f backend/pom.xml` (if Root Directory is repository root)
+   - **Start Command**: `java -jar target/resume-analyzer-api-0.0.1-SNAPSHOT.jar` (if Root Directory is `backend`) or `java -jar backend/target/resume-analyzer-api-0.0.1-SNAPSHOT.jar` (if Root Directory is repository root)
+5. Click **Advanced** and add the environment variables listed in the *Backend* section above. Render will automatically expose a `PORT` variable (default `10000`) which our app will bind to via `server.port: ${PORT:8080}`.
+6. Trigger the deployment.
+
+#### Option B: Docker Deployment (Recommended)
+1. Sign in to [Render](https://render.com/).
+2. Click **New +** -> **Web Service**.
+3. Connect your GitHub repository.
+4. Set the following settings:
+   - **Name**: `resume-analyzer-api`
+   - **Language**: `Docker`
+   - **Dockerfile Path**: `docker/backend.Dockerfile`
+   - **Docker Build Context**: `.` (This is the repository root directory. It is critical to set this to `.` so the Dockerfile can access the `backend/` folder during stage 1 build).
 5. Click **Advanced** and add the environment variables listed in the *Backend* section above.
-6. Trigger the deployment. Once active, note down your Render Web Service URL (e.g., `https://resume-analyzer-api.onrender.com`).
+6. Trigger the deployment. Render will build and launch the container on its custom `PORT`.
+
 
 ### Step 3: Deploy the React Frontend on Vercel
 1. Sign in to [Vercel](https://vercel.com/).
